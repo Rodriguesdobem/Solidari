@@ -1,0 +1,432 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --brand-lime:#F8FFE5;
+    --brand-green:#7DDE92;
+    --brand-blue:#3083DC;
+    --brand-dark:#1a2e1e;
+    --brand-mid:#2d4a35;
+  }
+  .app{font-family:'DM Sans',sans-serif;width:100%;background:var(--brand-lime);min-height:600px;border-radius:16px;overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+  .nav{background:var(--brand-dark);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--brand-green);letter-spacing:-0.5px}
+  .logo span{color:#fff}
+  .nav-links{display:flex;gap:4px}
+  .nav-btn{background:none;border:none;padding:6px 12px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:#aaa;cursor:pointer;transition:all .15s}
+  .nav-btn.active{background:rgba(125,222,146,0.15);color:var(--brand-green)}
+  .nav-btn:hover:not(.active){color:#fff}
+  .nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--brand-blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff}
+  .screen{display:none}
+  .screen.active{display:block}
+
+  .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand-mid) 100%);padding:48px 32px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(125,222,146,0.08)}
+  .hero::after{content:'';position:absolute;right:60px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(48,131,220,0.1)}
+  .hero-label{font-size:11px;font-weight:500;letter-spacing:2px;color:var(--brand-green);text-transform:uppercase;margin-bottom:8px}
+  .hero-title{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:8px}
+  .hero-title em{color:var(--brand-green);font-style:normal}
+  .hero-sub{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:24px;max-width:360px;line-height:1.6}
+  .hero-ctas{display:flex;gap:10px}
+  .btn-primary{background:var(--brand-green);color:var(--brand-dark);border:none;padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+  .btn-primary:hover{background:#6fd483;transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .15s}
+  .btn-outline:hover{border-color:rgba(255,255,255,0.5)}
+  .hero-stats{display:flex;gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1)}
+  .hero-stat span{display:block;font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#fff}
+  .hero-stat small{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px}
+
+  .content{padding:24px}
+  .section-title{font-family:'Fraunces',serif;font-size:16px;font-weight:500;color:var(--brand-dark);margin-bottom:16px}
+  .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+  .stat-card{background:#fff;border-radius:12px;padding:16px;border:0.5px solid rgba(0,0,0,0.07);position:relative;overflow:hidden}
+  .stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--brand-green)}
+  .stat-card.blue::after{background:var(--brand-blue)}
+  .stat-card.lime::after{background:#c8f07a}
+  .stat-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px}
+  .stat-val{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--brand-dark)}
+  .stat-change{font-size:11px;color:#7DDE92;margin-top:4px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .card{background:#fff;border-radius:12px;padding:16px;border:0.5px solid rgba(0,0,0,0.07)}
+  .donation-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid rgba(0,0,0,0.05)}
+  .donation-row:last-child{border-bottom:none}
+  .ong-dot{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .donation-info{flex:1}
+  .donation-name{font-size:13px;font-weight:500;color:var(--brand-dark)}
+  .donation-date{font-size:11px;color:#999}
+  .donation-val{font-size:13px;font-weight:500;color:var(--brand-blue)}
+
+  .level-bar-wrap{background:var(--brand-lime);border-radius:8px;padding:14px;margin-bottom:12px}
+  .level-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .level-name{font-size:13px;font-weight:500;color:var(--brand-dark)}
+  .level-pts{font-size:12px;color:#666}
+  .level-bar{height:8px;background:rgba(0,0,0,0.08);border-radius:4px;overflow:hidden}
+  .level-fill{height:100%;background:linear-gradient(90deg,var(--brand-green),var(--brand-blue));border-radius:4px;width:68%}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{background:var(--brand-lime);border:1px solid var(--brand-green);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:500;color:var(--brand-mid)}
+
+  .ranking-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid rgba(0,0,0,0.05)}
+  .ranking-row:last-child{border-bottom:none}
+  .rank-num{font-family:'Fraunces',serif;font-size:18px;font-weight:600;width:28px;text-align:center}
+  .rank-num.gold{color:#e8a000}
+  .rank-num.silver{color:#888}
+  .rank-num.bronze{color:#c07a50}
+  .rank-num.other{color:#bbb}
+  .rank-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+  .rank-info{flex:1}
+  .rank-name{font-size:13px;font-weight:500;color:var(--brand-dark)}
+  .rank-badge{font-size:11px;color:#666}
+  .rank-score{text-align:right}
+  .rank-pts{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--brand-blue)}
+  .rank-label{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.5px}
+
+  .campaign-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .campaign-card{background:#fff;border-radius:12px;overflow:hidden;border:0.5px solid rgba(0,0,0,0.07);cursor:pointer;transition:all .2s}
+  .campaign-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+  .campaign-header{height:72px;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .campaign-body{padding:12px}
+  .campaign-tag{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--brand-blue);margin-bottom:4px}
+  .campaign-name{font-family:'Fraunces',serif;font-size:14px;font-weight:500;color:var(--brand-dark);margin-bottom:6px}
+  .campaign-progress{height:4px;background:rgba(0,0,0,0.06);border-radius:2px;overflow:hidden;margin-bottom:6px}
+  .campaign-fill{height:100%;background:var(--brand-green);border-radius:2px}
+  .campaign-meta{display:flex;justify-content:space-between;font-size:11px;color:#888}
+
+  .profile-hero{background:var(--brand-dark);padding:28px 24px;display:flex;align-items:center;gap:16px}
+  .profile-avatar{width:64px;height:64px;border-radius:50%;background:var(--brand-blue);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#fff;border:3px solid var(--brand-green)}
+  .profile-name{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:#fff}
+  .profile-level{font-size:12px;color:var(--brand-green);margin-top:2px}
+  .profile-since{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+  .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.1);border-top:1px solid rgba(255,255,255,0.08)}
+  .profile-stat{background:var(--brand-mid);padding:14px;text-align:center}
+  .profile-stat-val{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:#fff}
+  .profile-stat-lbl{font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+  .impact-section{padding:20px 24px}
+  .impact-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid rgba(0,0,0,0.06)}
+  .impact-item:last-child{border-bottom:none}
+  .impact-icon{width:40px;height:40px;border-radius:10px;background:var(--brand-lime);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .impact-label{font-size:13px;font-weight:500;color:var(--brand-dark)}
+  .impact-val{font-size:12px;color:#666;margin-top:2px}
+
+  .login-wrap{background:var(--brand-dark);min-height:560px;display:flex}
+  .login-left{flex:1;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+  .login-right{width:300px;background:var(--brand-mid);padding:48px 32px;display:flex;flex-direction:column;justify-content:center}
+  .login-biglogo{font-family:'Fraunces',serif;font-size:36px;font-weight:600;color:var(--brand-green);margin-bottom:8px}
+  .login-biglogo span{color:#fff}
+  .login-tagline{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6;max-width:280px;margin-bottom:40px}
+  .login-feature{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+  .login-feat-icon{width:36px;height:36px;border-radius:8px;background:rgba(125,222,146,0.1);border:1px solid rgba(125,222,146,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .login-feat-icon i{font-size:16px;color:var(--brand-green)}
+  .login-feat-text{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+  .login-feat-text strong{color:#fff;font-weight:500;display:block;margin-bottom:2px}
+  .form-label{font-size:12px;font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:0.5px;margin-bottom:6px;margin-top:14px;text-transform:uppercase}
+  .form-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:14px;color:#fff;outline:none;transition:border .15s}
+  .form-input:focus{border-color:var(--brand-green)}
+  .form-input::placeholder{color:rgba(255,255,255,0.25)}
+  .form-submit{width:100%;background:var(--brand-green);color:var(--brand-dark);border:none;padding:12px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;margin-top:20px;transition:all .15s}
+  .form-submit:hover{background:#6fd483}
+  .form-or{text-align:center;font-size:12px;color:rgba(255,255,255,0.3);margin:12px 0}
+  .form-social{width:100%;background:rgba(48,131,220,0.15);color:rgba(255,255,255,0.7);border:1px solid rgba(48,131,220,0.3);padding:10px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+  .form-link{text-align:center;font-size:12px;color:rgba(255,255,255,0.3);margin-top:16px}
+  .form-link a{color:var(--brand-green);cursor:pointer}
+
+  .tab-bar{display:flex;background:#fff;border-bottom:0.5px solid rgba(0,0,0,0.06)}
+  .tab{flex:1;padding:10px 4px;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:12px;color:#999;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+  .tab.active{color:var(--brand-dark);border-bottom-color:var(--brand-green);font-weight:500}
+</style>
+
+<h2 class="sr-only">Mockup interativo da plataforma Doa+ com telas de login, dashboard, ranking, campanhas e perfil</h2>
+
+<div class="app">
+  <nav class="nav">
+    <div class="logo">Doa<span>+</span></div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showScreen('dashboard')">Dashboard</button>
+      <button class="nav-btn" onclick="showScreen('ranking')">Ranking</button>
+      <button class="nav-btn" onclick="showScreen('campaigns')">Campanhas</button>
+      <button class="nav-btn" onclick="showScreen('profile')">Perfil</button>
+      <button class="nav-btn" onclick="showScreen('login')">Login</button>
+      <button class="nav-btn" onclick="confirmLogout()" style="color:#ff6b6b">Sair</button>
+    </div>
+    <div class="nav-avatar">MF</div>
+  </nav>
+
+  <div id="screen-dashboard" class="screen active">
+    <div class="hero">
+      <div class="hero-label">Bem-vindo de volta</div>
+      <div class="hero-title">Seu impacto <em>importa</em>,<br>Marina.</div>
+      <div class="hero-sub">Você está no nível Guardião Verde. Mais 320 pts para desbloquear Embaixador.</div>
+      <div class="hero-ctas">
+        <button class="btn-primary">Fazer nova doação</button>
+        <button class="btn-outline">Ver campanhas</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span>R$1.840</span><small>Total doado</small></div>
+        <div class="hero-stat"><span>2.180</span><small>Pontos</small></div>
+        <div class="hero-stat"><span>12</span><small>ONGs apoiadas</small></div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="cards-grid">
+        <div class="stat-card">
+          <div class="stat-label">Este mês</div>
+          <div class="stat-val">R$240</div>
+          <div class="stat-change">↑ 18% vs mês anterior</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Sequência</div>
+          <div class="stat-val">7 meses</div>
+          <div class="stat-change" style="color:var(--brand-blue)">🔥 Recorde pessoal!</div>
+        </div>
+        <div class="stat-card lime">
+          <div class="stat-label">Posição ranking</div>
+          <div class="stat-val">#23</div>
+          <div class="stat-change" style="color:#6a9e00">↑ 4 posições</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="section-title" style="margin-bottom:12px">Histórico recente</div>
+          <div class="donation-row">
+            <div class="ong-dot" style="background:#E1F5EE"><span>🌱</span></div>
+            <div class="donation-info"><div class="donation-name">APAE São Paulo</div><div class="donation-date">15 mai 2026</div></div>
+            <div class="donation-val">R$80</div>
+          </div>
+          <div class="donation-row">
+            <div class="ong-dot" style="background:#E6F1FB"><span>🐾</span></div>
+            <div class="donation-info"><div class="donation-name">Instituto Patas Livres</div><div class="donation-date">02 mai 2026</div></div>
+            <div class="donation-val">R$50</div>
+          </div>
+          <div class="donation-row">
+            <div class="ong-dot" style="background:#FAEEDA"><span>📚</span></div>
+            <div class="donation-info"><div class="donation-name">Livros para Todos</div><div class="donation-date">28 abr 2026</div></div>
+            <div class="donation-val">R$110</div>
+          </div>
+          <div class="donation-row">
+            <div class="ong-dot" style="background:#FAECE7"><span>💧</span></div>
+            <div class="donation-info"><div class="donation-name">Água Limpa Brasil</div><div class="donation-date">10 abr 2026</div></div>
+            <div class="donation-val">R$60</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin-bottom:0">Gamificação</div>
+          <div class="level-bar-wrap" style="margin-top:12px">
+            <div class="level-header">
+              <div class="level-name">🛡️ Guardião Verde</div>
+              <div class="level-pts">2180 / 2500 pts</div>
+            </div>
+            <div class="level-bar"><div class="level-fill"></div></div>
+          </div>
+          <div style="font-size:12px;color:#666;margin-bottom:8px">Conquistas desbloqueadas:</div>
+          <div class="badge-row">
+            <div class="badge">🔥 7 meses seguidos</div>
+            <div class="badge">💚 Primeira doação</div>
+            <div class="badge">⭐ Top 25</div>
+            <div class="badge">🎯 Meta do mês</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-ranking" class="screen">
+    <div class="hero" style="padding:28px 32px">
+      <div class="hero-label">Ranking geral</div>
+      <div class="hero-title">Competição <em>saudável</em></div>
+      <div class="hero-sub" style="margin-bottom:0">Top doadores do mês de maio 2026. Você está em #23.</div>
+    </div>
+    <div class="content">
+      <div class="tab-bar" style="border-radius:0;margin:-24px -24px 20px -24px;width:calc(100% + 48px)">
+        <button class="tab active">Mensal</button>
+        <button class="tab">Geral</button>
+        <button class="tab">Empresas</button>
+        <button class="tab">Amigos</button>
+      </div>
+      <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(125,222,146,0.08),rgba(48,131,220,0.05))">
+        <div style="font-size:11px;font-weight:500;color:#666;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px">Top doadores — maio 2026</div>
+        <div class="ranking-row"><span class="rank-num gold">1</span><div class="rank-avatar" style="background:#e8a000">RC</div><div class="rank-info"><div class="rank-name">Ricardo Costa</div><div class="rank-badge">🏆 Embaixador Ouro</div></div><div class="rank-score"><div class="rank-pts">4.820</div><div class="rank-label">pontos</div></div></div>
+        <div class="ranking-row"><span class="rank-num silver">2</span><div class="rank-avatar" style="background:#666">AF</div><div class="rank-info"><div class="rank-name">Ana Ferreira</div><div class="rank-badge">💎 Embaixador</div></div><div class="rank-score"><div class="rank-pts">4.210</div><div class="rank-label">pontos</div></div></div>
+        <div class="ranking-row"><span class="rank-num bronze">3</span><div class="rank-avatar" style="background:#c07a50">BS</div><div class="rank-info"><div class="rank-name">Bruno Souza</div><div class="rank-badge">⚡ Guardião Plus</div></div><div class="rank-score"><div class="rank-pts">3.760</div><div class="rank-label">pontos</div></div></div>
+        <div class="ranking-row"><span class="rank-num other">4</span><div class="rank-avatar" style="background:#3083DC">LP</div><div class="rank-info"><div class="rank-name">Letícia Pinto</div><div class="rank-badge">🛡️ Guardião Verde</div></div><div class="rank-score"><div class="rank-pts">3.200</div><div class="rank-label">pontos</div></div></div>
+        <div class="ranking-row"><span class="rank-num other">5</span><div class="rank-avatar" style="background:#7DDE92;color:#1a2e1e">MT</div><div class="rank-info"><div class="rank-name">Marcos Teixeira</div><div class="rank-badge">🌱 Guardião Verde</div></div><div class="rank-score"><div class="rank-pts">2.990</div><div class="rank-label">pontos</div></div></div>
+      </div>
+      <div class="card" style="background:rgba(48,131,220,0.04);border-color:rgba(48,131,220,0.15)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-family:Fraunces,serif;font-size:22px;font-weight:600;color:#aaa">#23</span>
+          <div class="rank-avatar" style="background:var(--brand-blue)">MF</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500;color:var(--brand-dark)">Marina Figueiredo <span style="font-size:11px;color:#666;font-weight:400">(você)</span></div><div style="font-size:12px;color:#666">🛡️ Guardião Verde</div></div>
+          <div style="text-align:right"><div style="font-family:Fraunces,serif;font-size:18px;font-weight:600;color:var(--brand-blue)">2.180</div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.5px">pontos</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-campaigns" class="screen">
+    <div class="hero" style="padding:28px 32px">
+      <div class="hero-label">Campanhas e ONGs</div>
+      <div class="hero-title">Escolha sua <em>causa</em></div>
+      <div class="hero-sub" style="margin-bottom:0">Parcerias ativas com empresas que transformam cada compra em impacto real.</div>
+    </div>
+    <div class="content">
+      <div class="section-title">Parcerias em destaque</div>
+      <div style="display:flex;gap:10px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px">
+        <div style="background:#fff;border-radius:10px;padding:10px 16px;border:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0">
+          <span style="font-size:18px">🍔</span>
+          <div><div style="font-size:12px;font-weight:500;color:var(--brand-dark)">McDonald's</div><div style="font-size:10px;color:#999">2% de cada combo</div></div>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:10px 16px;border:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0">
+          <span style="font-size:18px">🛒</span>
+          <div><div style="font-size:12px;font-weight:500;color:var(--brand-dark)">Natura</div><div style="font-size:10px;color:#999">R$5 por produto verde</div></div>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:10px 16px;border:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0">
+          <span style="font-size:18px">☕</span>
+          <div><div style="font-size:12px;font-weight:500;color:var(--brand-dark)">Starbucks</div><div style="font-size:10px;color:#999">R$2 por copo retornável</div></div>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:10px 16px;border:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0">
+          <span style="font-size:18px">🏪</span>
+          <div><div style="font-size:12px;font-weight:500;color:var(--brand-dark)">iFood</div><div style="font-size:10px;color:#999">1% de cada pedido</div></div>
+        </div>
+      </div>
+      <div class="section-title">Campanhas ativas</div>
+      <div class="campaign-grid">
+        <div class="campaign-card">
+          <div class="campaign-header" style="background:var(--brand-lime)">🌊</div>
+          <div class="campaign-body">
+            <div class="campaign-tag">Meio ambiente</div>
+            <div class="campaign-name">Oceano Limpo 2026</div>
+            <div class="campaign-progress"><div class="campaign-fill" style="width:73%"></div></div>
+            <div class="campaign-meta"><span>R$146k arrecadados</span><span>73%</span></div>
+          </div>
+        </div>
+        <div class="campaign-card">
+          <div class="campaign-header" style="background:#E6F1FB">📚</div>
+          <div class="campaign-body">
+            <div class="campaign-tag">Educação</div>
+            <div class="campaign-name">Escola para Todos</div>
+            <div class="campaign-progress"><div class="campaign-fill" style="width:51%"></div></div>
+            <div class="campaign-meta"><span>R$51k arrecadados</span><span>51%</span></div>
+          </div>
+        </div>
+        <div class="campaign-card">
+          <div class="campaign-header" style="background:#FAECE7">🍽️</div>
+          <div class="campaign-body">
+            <div class="campaign-tag">Fome zero</div>
+            <div class="campaign-name">Mesa Cheia Brasil</div>
+            <div class="campaign-progress"><div class="campaign-fill" style="width:88%"></div></div>
+            <div class="campaign-meta"><span>R$264k arrecadados</span><span>88%</span></div>
+          </div>
+        </div>
+        <div class="campaign-card">
+          <div class="campaign-header" style="background:#E1F5EE">🐾</div>
+          <div class="campaign-body">
+            <div class="campaign-tag">Animal</div>
+            <div class="campaign-name">Adote um Amigo</div>
+            <div class="campaign-progress"><div class="campaign-fill" style="width:39%"></div></div>
+            <div class="campaign-meta"><span>R$39k arrecadados</span><span>39%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-profile" class="screen">
+    <div class="profile-hero">
+      <div class="profile-avatar">MF</div>
+      <div>
+        <div class="profile-name">Marina Figueiredo</div>
+        <div class="profile-level">🛡️ Guardião Verde — Nível 7</div>
+        <div class="profile-since">Doadora desde março de 2024</div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="profile-stat-val">R$1.840</div><div class="profile-stat-lbl">Doado</div></div>
+      <div class="profile-stat"><div class="profile-stat-val">2.180</div><div class="profile-stat-lbl">Pontos</div></div>
+      <div class="profile-stat"><div class="profile-stat-val">12</div><div class="profile-stat-lbl">ONGs</div></div>
+    </div>
+    <div class="impact-section">
+      <div class="section-title" style="margin-bottom:12px">Impacto gerado</div>
+      <div class="impact-item">
+        <div class="impact-icon">🌱</div>
+        <div><div class="impact-label">14 árvores plantadas</div><div class="impact-val">via Oceano Limpo + Água Limpa Brasil</div></div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon">📚</div>
+        <div><div class="impact-label">38 livros distribuídos</div><div class="impact-val">via Livros para Todos</div></div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon">🍽️</div>
+        <div><div class="impact-label">200 refeições servidas</div><div class="impact-val">via Mesa Cheia Brasil</div></div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon">🐾</div>
+        <div><div class="impact-label">3 animais adotados</div><div class="impact-val">via Instituto Patas Livres</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-login" class="screen">
+    <div class="login-wrap">
+      <div class="login-left">
+        <div class="login-biglogo">Doa<span style="color:#fff">+</span></div>
+        <div class="login-tagline">Transforme cada real em impacto real. Doe, ganhe pontos, inspire outros.</div>
+        <div class="login-feature">
+          <div class="login-feat-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+          <div class="login-feat-text"><strong>Gamificação com propósito</strong>Compete no ranking e desbloqueie conquistas enquanto muda vidas.</div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feat-icon"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+          <div class="login-feat-text"><strong>Parcerias que multiplicam</strong>Cada compra em empresas parceiras vira doação automática.</div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feat-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+          <div class="login-feat-text"><strong>Transparência total</strong>Veja exatamente o impacto de cada centavo doado.</div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div style="font-family:Fraunces,serif;font-size:18px;font-weight:500;color:#fff;margin-bottom:4px">Entrar na plataforma</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:4px">Acesse sua conta Doa+</div>
+        <div class="form-label">E-mail</div>
+        <input class="form-input" type="email" placeholder="seu@email.com" />
+        <div class="form-label">Senha</div>
+        <input class="form-input" type="password" placeholder="••••••••" />
+        <button class="form-submit">Entrar</button>
+        <div class="form-or">ou</div>
+        <button class="form-social">Entrar com Google</button>
+        <div class="form-link">Não tem conta? <a>Cadastre-se grátis</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="logout-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;padding:28px 24px;width:300px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2)">
+    <div style="font-size:36px;margin-bottom:12px">👋</div>
+    <div style="font-family:Fraunces,serif;font-size:18px;font-weight:600;color:var(--brand-dark);margin-bottom:8px">Quer mesmo sair?</div>
+    <div style="font-size:13px;color:#666;margin-bottom:24px;line-height:1.5">Você será redirecionado para a página inicial da plataforma.</div>
+    <div style="display:flex;gap:10px">
+      <button onclick="closeLogout()" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.12);background:#fff;font-family:DM Sans,sans-serif;font-size:14px;cursor:pointer;color:#444">Cancelar</button>
+      <button onclick="doLogout()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#ff6b6b;font-family:DM Sans,sans-serif;font-size:14px;font-weight:500;cursor:pointer;color:#fff">Sair</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+function confirmLogout(){
+  document.getElementById('logout-modal').style.display='flex';
+}
+function closeLogout(){
+  document.getElementById('logout-modal').style.display='none';
+}
+function doLogout(){
+  closeLogout();
+  showScreen('login');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+}
+</script>
